@@ -99,6 +99,27 @@ export const moviesStore = {
     }
   },
 
+  // Valorar película
+  async rateMovie(movie: Movie, rating: number): Promise<boolean> {
+    if (rating < 0 || rating > 5) {
+      error = 'La valoración debe estar entre 0 y 5';
+      return false;
+    }
+
+    mutating = true;
+    error = null;
+    try {
+      const updatedMovie = await api.rateMovie(movie.id, rating);
+      movies = movies.map(m => m.id === movie.id ? updatedMovie : m);
+      return true;
+    } catch (err) {
+      error = err instanceof Error ? err.message : 'Error al valorar la película';
+      return false;
+    } finally {
+      mutating = false;
+    }
+  },
+
   // Limpiar estado completo
   reset() {
     movies = [];

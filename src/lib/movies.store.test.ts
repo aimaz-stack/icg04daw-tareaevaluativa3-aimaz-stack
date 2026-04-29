@@ -18,6 +18,7 @@ vi.mock('./api.service', () => ({
     updateMovie: vi.fn(),
     deleteMovie: vi.fn(),
     toggleFavorite: vi.fn(),
+    rateMovie: vi.fn(),
   }
 }));
 
@@ -292,6 +293,28 @@ describe('Movies Store (Svelte 5 Runes)', () => {
       expect(ok).toBe(false);
       expect(moviesStore.error).toBe('Not found');
       expect(moviesStore.mutating).toBe(false);
+    });
+  });
+
+  // ─── rateMovie ────────────────────────────────────────────────
+  describe('rateMovie()', () => {
+    it('debería actualizar la valoración de una película', async () => {
+      // ARRANGE
+      const movieToRate: Movie = { id: '1', title: 'Inception', director: 'Christopher Nolan', year: 2010 };
+      vi.mocked(api.getMovies).mockResolvedValue([movieToRate]);
+      await moviesStore.loadMovies();
+
+      const movieFromStore = moviesStore.movies[0];
+      const updatedMovieParams = { ...movieToRate, rating: 4 };
+      vi.mocked(api.rateMovie).mockResolvedValue(updatedMovieParams);
+
+      // ACT
+      const ok = await moviesStore.rateMovie(movieFromStore, 4);
+
+      // ASSERT
+      expect(ok).toBe(true);
+      expect(moviesStore.movies[0].rating).toBe(4);
+      expect(api.rateMovie).toHaveBeenCalledWith(movieFromStore.id, 4);
     });
   });
 });

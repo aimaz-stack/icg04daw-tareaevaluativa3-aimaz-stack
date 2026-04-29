@@ -129,5 +129,7 @@ export const api = {
   toggleFavorite: (id: string) =>
     request<Movie>(`/api/movies/${id}/favorite`, { method: 'PATCH' }),
 
-  // TODO (UD4 - Ejercicio): rateMovie
+  // Valora una película con una puntuación.
+  rateMovie: (id: string, rating: number) =>
+    request<Movie>(`/api/movies/${id}/rate`, { method: 'PATCH', body: { rating } }),
 };

@@ -17,7 +17,8 @@ export interface Movie {
   isFavorite?: boolean;
   createdAt?: string | null;
   updatedAt?: string | null;
-  // TODO (UD4 - Ejercicio): añadir rating?: number
+  // TODO (UD4 - Ejercicio): añadir rating?: number (Valoración de 0 a 5, donde 0 = no calificada).
+  rating?: number;
 }
 
 export interface MoviePayload {

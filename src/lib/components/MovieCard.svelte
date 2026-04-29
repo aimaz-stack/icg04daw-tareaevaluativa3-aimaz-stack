@@ -1,5 +1,6 @@
 ﻿<script lang="ts">
   import type { Movie } from '$lib/types';
+  import { moviesStore } from '$lib/movies.store.svelte';
 
   // Props con Svelte 5: sistema de tipos explícito y callbacks en lugar de eventos
   let { 
@@ -60,9 +61,26 @@
     </header>
 
     <div class="mt-auto text-sm text-slate-500">
-      {#if movie.year}
-        <span>Año: {movie.year}</span>
-      {/if}
+      <div class="flex items-center justify-between">
+        <div class="flex-1">
+          {#if movie.year}
+            <span>Año: {movie.year}</span>
+          {/if}
+        </div>
+        
+        <div class="flex items-center text-2xl" aria-label="Valoración de la película">
+          {#each [1, 2, 3, 4, 5] as star}
+            <button
+              type="button"
+              class="transition-colors hover:text-yellow-400 focus:outline-none {star <= (movie.rating ?? 0) ? 'text-yellow-400' : 'text-gray-300'}"
+              onclick={() => moviesStore.rateMovie(movie, movie.rating === star ? 0 : star)}
+              title="{star} estrella{star > 1 ? 's' : ''}"
+            >
+              ★
+            </button>
+          {/each}
+        </div>
+      </div>
     </div>
 
     {#if showActions}
